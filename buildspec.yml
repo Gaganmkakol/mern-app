@@ -1,0 +1,22 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR
+      - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 468582173970.dkr.ecr.ap-southeast-2.amazonaws.com
+
+  build:
+    commands:
+      - echo Building Docker image
+      - docker build -t mern-app .
+      - docker tag mern-app:latest 468582173970.dkr.ecr.ap-southeast-2.amazonaws.com/mern-app-repo:latest
+
+  post_build:
+    commands:
+      - echo Pushing Docker image
+      - docker push 468582173970.dkr.ecr.ap-southeast-2.amazonaws.com/mern-app-repo:latest
+
+artifacts:
+  files:
+    - '**/*'
